@@ -1,0 +1,8 @@
+# Publish only the project overview and its two figures.
+/*
+!/.gitignore
+!/README.md
+!/assets/
+/assets/*
+!/assets/teaser.png
+!/assets/method.png
