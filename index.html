@@ -55,10 +55,10 @@
         <a href="assets/figures/teaser.pdf" target="_blank" rel="noopener" aria-label="Open the teaser at full resolution"><img src="assets/figures/teaser.png" alt="IGGLoop overview: instance-grounded reconstruction, model efficiency on Waymo, and controllable vehicle editing" fetchpriority="high" width="2600" height="1145"></a>
         <figcaption><strong>From unposed driving videos to editable 4D scenes.</strong> IGGLoop jointly predicts instance identities, Gaussians, and motion. Motion-aligned observations are aggregated and completed with a generative prior to recover individually controllable assets.</figcaption>
       </figure>
-      <div class="highlights" aria-label="Results compared with DGGT on Waymo">
-        <div><strong>+0.70 <span>dB</span></strong><p>PSNR over DGGT on Waymo</p></div>
-        <div><strong>6.4<span>%</span></strong><p>of DGGT’s parameter count</p></div>
-        <div><strong>3.45<span>×</span></strong><p>faster inference than DGGT</p></div>
+      <div class="highlights" aria-label="IGGLoop performance on Waymo">
+        <div><strong>27.94 <span>dB</span></strong><p>PSNR on Waymo</p></div>
+        <div><strong>176.52 <span>M</span></strong><p>Parameters on Waymo</p></div>
+        <div><strong>0.40 <span>s</span></strong><p>Inference time on Waymo</p></div>
       </div>
     </section>
 
@@ -117,11 +117,6 @@
         <h3>Instance-grounded scene editing</h3>
         <p>Recover complete instance assets, then manipulate them independently in the reconstructed scene.</p>
         <figure class="figure"><a href="assets/figures/editing.pdf" target="_blank" rel="noopener" aria-label="Open scene editing results"><img src="assets/figures/editing.png" alt="Reconstructed scene, segmentation and motion estimates, followed by vehicle removal, rotation, overturning, and duplication" loading="lazy" width="2601" height="795"></a><figcaption>Vehicle removal and duplication change scene composition. Rotation and overturning expose surfaces that are absent from the original view, illustrating the role of asset completion.</figcaption></figure>
-      </div>
-      <div class="result-block">
-        <h3>Zero-shot cross-dataset generalization</h3>
-        <p>The Waymo-trained model is evaluated on nuScenes and Argoverse 2 without fine-tuning.</p>
-        <figure class="figure"><a href="assets/figures/generalization.pdf" target="_blank" rel="noopener" aria-label="Open cross-dataset qualitative comparisons"><img src="assets/figures/generalization.png" alt="Qualitative comparisons on nuScenes and Argoverse 2" loading="lazy" width="2600" height="2359"></a><figcaption>Additional driving environments test reconstruction beyond the training domain.</figcaption></figure>
       </div>
       <details class="more-results">
         <summary>More results: instance masks, motion, and novel views</summary>
