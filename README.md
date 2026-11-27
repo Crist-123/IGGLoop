@@ -2,6 +2,8 @@
 
 **Project Preview · Paper on arXiv: Coming Soon**
 
+[Project page](https://crist-123.github.io/IGGLoop/) · [Video demos](https://crist-123.github.io/IGGLoop/#demos)
+
 ## 📋 Overview
 
 **IGGLoop** is an instance-grounded framework for **pose-free, feed-forward 4D driving scene reconstruction**. Given unposed driving videos, it unifies instance segmentation, tracking, Gaussian reconstruction, and motion estimation within a compact framework.
@@ -55,3 +57,21 @@ The arXiv link will be added here when available.
 ## Keywords
 
 4D Scene Reconstruction · 3D Gaussian Splatting · Looped Transformer · Instance Segmentation and Tracking · Motion Estimation · Autonomous Driving · Controllable Scene Editing
+
+## Website
+
+The project page is a buildless static site: `index.html`, `styles.css`, and `script.js`. Figures are rendered directly from the manuscript PDFs; each figure links to its full-resolution PDF. The smaller query-detail figure is intentionally omitted.
+
+The demo is split at its scene cuts into three full-width videos, retaining the original 1920 × 1080 frame:
+
+| Clip | Source interval | Content |
+| --- | --- | --- |
+| `scene-1.mp4` | 0.0–19.9 s | Vehicles and pedestrians |
+| `scene-2.mp4` | 19.9–39.8 s | Multi-vehicle road scene |
+| `scene-3.mp4` | 39.8–59.7 s | Intersection with turning traffic |
+
+Clips are silent H.264 MP4s with playback controls and looping. Only the selected clip plays; video files load on demand. The original video and manuscript sources are unchanged.
+
+To preview locally, run `python3 -m http.server 8766 --bind 127.0.0.1` from this directory. To host on GitHub Pages, use the repository's `main` branch and `/` (root) as the publishing source. A `.nojekyll` file bypasses Jekyll processing.
+
+The paper link is marked as coming soon until the arXiv identifier is supplied. The citation contains no invented identifier or conference acceptance.

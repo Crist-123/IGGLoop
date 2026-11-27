@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IGGLoop — Feed-Forward 4D Driving Scene Reconstruction</title>
+  <meta name="description" content="IGGLoop unifies instance segmentation, tracking, Gaussian reconstruction, and motion estimation for pose-free, feed-forward 4D driving scene reconstruction and controllable scene editing.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="IGGLoop: Instance-Grounded Gaussian Looped Transformer">
+  <meta property="og:description" content="Feed-forward 4D driving scene reconstruction with persistent instance identities and controllable scene editing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://crist-123.github.io/IGGLoop/">
+  <meta property="og:image" content="https://crist-123.github.io/IGGLoop/assets/figures/teaser.png">
+  <link rel="canonical" href="https://crist-123.github.io/IGGLoop/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top">IGGLoop<span aria-hidden="true">.</span></a>
+      <nav aria-label="Project navigation">
+        <a href="#overview">Overview</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#demos">Video Demos</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="project-title">
+      <h1 id="project-title"><span class="project-name">IGGLoop</span><span class="title-rest">Instance-Grounded Gaussian Looped Transformer<br class="desktop-break"> for Feed-Forward 4D Driving Scene Reconstruction</span></h1>
+      <div class="authors" aria-label="Authors">
+        <a href="https://openreview.net/profile?id=~Guanfeng_Tang1">Guanfeng Tang</a>
+        <a href="https://openreview.net/profile?id=~Renkai_Luo1">Renkai Luo</a>
+        <a href="https://openreview.net/profile?id=~Cheng_Dai2">Cheng Dai</a>
+        <a href="https://openreview.net/profile?id=~Siming_Li1">Siming Li</a>
+        <a href="https://sites.google.com/view/fromandto/home">Hao Zhao</a>
+      </div>
+      <p class="publication-status">arXiv 2026</p>
+      <div class="resource-links" aria-label="Project resources">
+        <a class="resource" href="https://github.com/Crist-123/IGGLoop"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 2 12l7 7M15 5l7 7-7 7"/></svg>Project repository</a>
+        <a class="resource" href="#demos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></svg>Video demos</a>
+        <a class="resource" href="#bibtex"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H6v16h3M15 4h3v16h-3"/></svg>BibTeX</a>
+      </div>
+      <p class="release-note">Paper link coming soon.</p>
+    </section>
+
+    <section class="overview container" id="overview" aria-label="Teaser and overview">
+      <p class="tagline">Pose-free 4D reconstruction, grounded in persistent instance identities.</p>
+      <figure class="figure teaser">
+        <a href="assets/figures/teaser.pdf" target="_blank" rel="noopener" aria-label="Open the teaser at full resolution"><img src="assets/figures/teaser.png" alt="IGGLoop overview: instance-grounded reconstruction, model efficiency on Waymo, and controllable vehicle editing" fetchpriority="high" width="2600" height="1145"></a>
+        <figcaption><strong>From unposed driving videos to editable 4D scenes.</strong> IGGLoop jointly predicts instance identities, Gaussians, and motion. Motion-aligned observations are aggregated and completed with a generative prior to recover individually controllable assets.</figcaption>
+      </figure>
+      <div class="highlights" aria-label="Results compared with DGGT on Waymo">
+        <div><strong>+0.70 <span>dB</span></strong><p>PSNR over DGGT on Waymo</p></div>
+        <div><strong>6.4<span>%</span></strong><p>of DGGT’s parameter count</p></div>
+        <div><strong>3.45<span>×</span></strong><p>faster inference than DGGT</p></div>
+      </div>
+    </section>
+
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-heading">
+      <div class="text-container">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p>Reconstructing dynamic driving scenes for controllable re-simulation requires accurate reconstruction of individual traffic participants and their motion, together with the ability to manipulate them independently. Existing feed-forward approaches primarily target scene-level visual fidelity, while instance-level modeling and control often rely on auxiliary models or 3D annotations. Our key observation is that persistent instance associations allow complementary visual cues to be aggregated across frames for joint Gaussian reconstruction and motion estimation.</p>
+        <p>We present <strong>IGGLoop</strong>, an instance-grounded framework for feed-forward 4D driving scene reconstruction that unifies instance segmentation, tracking, Gaussian reconstruction, and motion estimation. Instance queries predict object masks and maintain identities across frames, enabling Gaussian and motion queries to aggregate complementary observations of each instance. A shared-weight Looped Transformer iteratively refines multi-frame geometric features for camera pose and depth estimation.</p>
+        <p>Experiments on Waymo, nuScenes, and Argoverse 2 demonstrate competitive reconstruction quality, with a 2.57% PSNR gain over the state-of-the-art pose-free baseline on Waymo, only 6.4% of its parameters, and a 3.45× speedup. Using the predicted instance identities and motion, we further aggregate cross-frame observations and recover complete Gaussian assets while preserving their scene poses. These assets support independent instance insertion, removal, and repositioning for controllable re-simulation.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="pipeline" aria-labelledby="pipeline-heading">
+      <h2 id="pipeline-heading">Pipeline</h2>
+      <p class="section-intro">A compact Looped Transformer connects scene geometry with instance-specific reconstruction and motion.</p>
+      <figure class="figure">
+        <a href="assets/figures/pipeline.pdf" target="_blank" rel="noopener" aria-label="Open the IGGLoop pipeline at full resolution"><img src="assets/figures/pipeline.png" alt="IGGLoop architecture with semantic and geometric encoders, instance queries, Gaussian and motion branches, and generative asset completion" loading="lazy" width="2600" height="1134"></a>
+        <figcaption><strong>Overall architecture.</strong> A DINOv2 encoder and a shared-weight Looped Transformer extract semantic and geometric features from unposed images. Instance identities guide Gaussian and motion queries, while depth, ray, and Gaussian heads estimate scene geometry, camera poses, and background Gaussians.</figcaption>
+      </figure>
+      <div class="method-notes">
+        <div><h3>Persistent instance identities</h3><p>Instance queries predict masks and propagate identities across frames, organizing observations of the same vehicle or pedestrian.</p></div>
+        <div><h3>Joint geometry and motion</h3><p>Gaussian queries combine complementary appearance and geometry; motion queries capture temporal dynamics for target-time rendering.</p></div>
+        <div><h3>Editable Gaussian assets</h3><p>Motion-aligned observations and generative completion recover assets that can be independently removed, duplicated, translated, or rotated.</p></div>
+      </div>
+    </section>
+
+    <section class="section demos-section" id="demos" aria-labelledby="demos-heading">
+      <div class="container">
+        <h2 id="demos-heading">Video Demos</h2>
+        <p class="section-intro">Three driving scenes from our demonstration. Each video shows 4D visualization, RGB reconstruction, camera poses, depth, instance segmentation, object motion, and reconstructed assets.</p>
+        <div class="demo-list">
+          <figure class="demo">
+            <div class="video-wrap"><video controls loop muted playsinline preload="none" poster="assets/videos/scene-1.jpg" width="1920" height="1080" aria-label="Driving scene with vehicles and pedestrians"><source src="assets/videos/scene-1.mp4" type="video/mp4"><a href="assets/videos/scene-1.mp4">Download the video</a>.</video><button class="play-overlay" type="button" aria-label="Play driving scene with vehicles and pedestrians" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button></div>
+            <figcaption><h3>Vehicles and pedestrians</h3><p>Persistent identities connect moving traffic participants with their reconstructed Gaussian assets.</p></figcaption>
+          </figure>
+          <figure class="demo">
+            <div class="video-wrap"><video controls loop muted playsinline preload="none" poster="assets/videos/scene-2.jpg" width="1920" height="1080" aria-label="Multi-vehicle road scene reconstruction"><source src="assets/videos/scene-2.mp4" type="video/mp4"><a href="assets/videos/scene-2.mp4">Download the video</a>.</video><button class="play-overlay" type="button" aria-label="Play multi-vehicle road scene reconstruction" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button></div>
+            <figcaption><h3>Multi-vehicle road scene</h3><p>Geometry, appearance, and object motion are reconstructed jointly as the camera moves through the scene.</p></figcaption>
+          </figure>
+          <figure class="demo">
+            <div class="video-wrap"><video controls loop muted playsinline preload="none" poster="assets/videos/scene-3.jpg" width="1920" height="1080" aria-label="Intersection scene with turning traffic"><source src="assets/videos/scene-3.mp4" type="video/mp4"><a href="assets/videos/scene-3.mp4">Download the video</a>.</video><button class="play-overlay" type="button" aria-label="Play intersection scene with turning traffic" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button></div>
+            <figcaption><h3>Intersection with turning traffic</h3><p>Instance-level scene structure separates vehicles and pedestrians during changes in viewpoint and object motion.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Qualitative Results</h2>
+      <div class="result-block">
+        <h3>Reconstruction on Waymo</h3>
+        <p>Comparisons with representative reconstruction methods on held-out driving scenes.</p>
+        <figure class="figure"><a href="assets/figures/waymo.pdf" target="_blank" rel="noopener" aria-label="Open Waymo qualitative comparisons"><img src="assets/figures/waymo.png" alt="Qualitative reconstruction comparisons across methods on the Waymo dataset" loading="lazy" width="2600" height="846"></a><figcaption>IGGLoop preserves scene structure and instance appearance under the evaluation protocol reported in the paper.</figcaption></figure>
+      </div>
+      <div class="result-block">
+        <h3>Instance-grounded scene editing</h3>
+        <p>Recover complete instance assets, then manipulate them independently in the reconstructed scene.</p>
+        <figure class="figure"><a href="assets/figures/editing.pdf" target="_blank" rel="noopener" aria-label="Open scene editing results"><img src="assets/figures/editing.png" alt="Reconstructed scene, segmentation and motion estimates, followed by vehicle removal, rotation, overturning, and duplication" loading="lazy" width="2601" height="795"></a><figcaption>Vehicle removal and duplication change scene composition. Rotation and overturning expose surfaces that are absent from the original view, illustrating the role of asset completion.</figcaption></figure>
+      </div>
+      <div class="result-block">
+        <h3>Zero-shot cross-dataset generalization</h3>
+        <p>The Waymo-trained model is evaluated on nuScenes and Argoverse 2 without fine-tuning.</p>
+        <figure class="figure"><a href="assets/figures/generalization.pdf" target="_blank" rel="noopener" aria-label="Open cross-dataset qualitative comparisons"><img src="assets/figures/generalization.png" alt="Qualitative comparisons on nuScenes and Argoverse 2" loading="lazy" width="2600" height="2359"></a><figcaption>Additional driving environments test reconstruction beyond the training domain.</figcaption></figure>
+      </div>
+      <details class="more-results">
+        <summary>More results: instance masks, motion, and novel views</summary>
+        <figure class="figure"><a href="assets/figures/instances.pdf" target="_blank" rel="noopener" aria-label="Open additional instance-level qualitative results"><img src="assets/figures/instances.png" alt="Input images, predicted instance masks, target-conditioned motion, input-frame reconstruction, and intermediate novel-view renderings" loading="lazy" width="2121" height="2600"></a><figcaption>Rows show input RGB images, predicted instance masks, target-conditioned motion, input-frame reconstruction, and novel-view renderings at intermediate timestamps.</figcaption></figure>
+      </details>
+    </section>
+
+    <section class="section quantitative-section" id="quantitative" aria-labelledby="quantitative-heading">
+      <div class="text-container">
+        <h2 id="quantitative-heading">Reconstruction and Efficiency</h2>
+        <p class="section-intro">Waymo results under the common evaluation protocol in our manuscript.</p>
+        <div class="table-scroll" role="region" aria-label="Waymo comparison table" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">Time ↓</th><th scope="col">Parameters ↓</th></tr></thead><tbody><tr><th scope="row">DGGT</th><td>27.24 dB</td><td>0.796</td><td>0.14</td><td>1.38 s</td><td>2,752.94 M</td></tr><tr class="ours"><th scope="row">IGGLoop</th><td>27.94 dB</td><td>0.826</td><td>0.12</td><td>0.40 s</td><td>176.52 M</td></tr></tbody></table></div>
+        <p class="table-note">Evaluation uses 10-frame, three-view sequences with four input frames. Rendering quality is measured over all frames; inference timing uses one NVIDIA A800 GPU.</p>
+      </div>
+    </section>
+
+    <section class="section text-container citation-section" id="bibtex" aria-labelledby="bibtex-heading">
+      <div class="citation-heading"><h2 id="bibtex-heading">BibTeX</h2><button class="copy-button" type="button" hidden>Copy citation</button></div>
+      <pre><code id="citation">@misc{tang2026iggloop,
+  title  = {IGGLoop: Instance-Grounded Gaussian Looped Transformer
+            for Feed-Forward 4D Driving Scene Reconstruction},
+  author = {Guanfeng Tang and Renkai Luo and Cheng Dai
+            and Siming Li and Hao Zhao},
+  year   = {2026},
+  url    = {https://github.com/Crist-123/IGGLoop}
+}</code></pre>
+      <p class="citation-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer container"><p>IGGLoop · 2026</p><p>Page design inspired by <a href="https://huajian-zeng.github.io/projects/stablehand/">StableHand</a> and <a href="https://zerchen.github.io/projects/hoflow.html">HO-Flow</a>.</p><a href="#top">Back to top</a></footer>
+</body>
+</html>

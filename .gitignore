@@ -1,8 +1,15 @@
-# Publish only the project overview and its two figures.
+# Publish the project page, overview, and their explicitly selected assets.
 /*
 !/.gitignore
 !/README.md
+!/index.html
+!/styles.css
+!/script.js
+!/.nojekyll
 !/assets/
 /assets/*
 !/assets/teaser.png
 !/assets/method.png
+!/assets/favicon.svg
+!/assets/figures/
+!/assets/videos/
