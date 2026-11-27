@@ -18,10 +18,9 @@ img, video { display: block; width: 100%; max-width: 100%; height: auto; }
 nav { display: flex; gap: 28px; font: 400 0.925rem/1.4 var(--heading); }
 nav a { color: var(--muted); }
 .hero { text-align: center; padding-block: 60px 35px; }
-h1 { font-family: var(--heading); line-height: 1.22; font-weight: 600; letter-spacing: -0.035em; }
-.project-name { display: block; font-size: clamp(3.3rem, 6vw, 4.3rem); color: var(--blue); font-weight: 750; margin-bottom: 12px; }
-.title-rest { display: block; font-size: clamp(1.7rem, 3.5vw, 2.6rem); line-height: 1.28; }
+h1 { font-family: var(--heading); font-size: clamp(1.7rem, 3.5vw, 2.6rem); line-height: 1.28; font-weight: 600; letter-spacing: -0.035em; }
 .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin: 27px auto 10px; font-size: 1.25rem; }
+.authors a, .authors a:visited { color: #111; }
 .publication-status { color: var(--muted); font: 400 1.05rem/1.6 var(--heading); }
 .resource-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .resource { display: inline-flex; align-items: center; gap: 10px; background: #273646; color: white; border-radius: 24px; padding: 10px 20px; font: 400 0.95rem/1.4 var(--heading); }
@@ -46,7 +45,7 @@ h3 { font: 600 1.3rem/1.4 var(--heading); letter-spacing: -0.015em; }
 .abstract-section h2 { text-align: center; }
 .abstract-section p + p { margin-top: 16px; }
 .method-notes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin-top: 34px; }
-.method-notes > div { padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.method-notes > div { padding: 24px; border: 1px solid #a4b2bf; border-radius: 10px; background: #fff; }
 .method-notes h3 { font-size: 1.1rem; margin-bottom: 10px; }
 .method-notes p { font-size: 1rem; color: var(--muted); }
 .demos-section { border-block: 1px solid #e9eef1; background: #fbfcfd; }
@@ -85,7 +84,6 @@ pre { margin: 0; border: 1px solid #e0e6ec; background: #f6f8fa; border-radius: 
   .container, .text-container, .nav-inner { width: calc(100% - 40px); }
   nav { gap: 17px; }
   .hero { padding-top: 42px; }
-  .desktop-break { display: none; }
   .authors { gap: 5px 20px; }
   .method-notes { grid-template-columns: 1fr; gap: 20px; }
   .highlights strong { font-size: 2rem; }
@@ -97,7 +95,7 @@ pre { margin: 0; border: 1px solid #e0e6ec; background: #f6f8fa; border-radius: 
   .nav-inner { flex-direction: column; gap: 12px; padding-block: 16px; }
   nav { gap: 20px; font-size: 0.875rem; }
   .hero { padding-block: 30px; }
-  .title-rest { font-size: 1.65rem; }
+  h1 { font-size: 1.65rem; }
   .authors { font-size: 1.1rem; margin-top: 20px; }
   .resource-links { gap: 9px; }
   .resource { font-size: 0.875rem; padding: 9px 14px; }
