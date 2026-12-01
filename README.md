@@ -1,8 +1,8 @@
 # IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction
 
-**Project Preview · Paper on arXiv: Coming Soon**
+**Project Preview · arXiv 2026**
 
-[Project page](https://crist-123.github.io/IGGLoop/) · [Video demos](https://crist-123.github.io/IGGLoop/#demos)
+[arXiv](https://arxiv.org/abs/2611.41178) · [PDF](https://arxiv.org/pdf/2611.41178) · [Project page](https://crist-123.github.io/IGGLoop/) · [Video demos](https://crist-123.github.io/IGGLoop/#demos)
 
 ## 📋 Overview
 
@@ -52,7 +52,9 @@ The Waymo-trained model generalizes to other driving datasets **without fine-tun
 
 ## 📄 Paper
 
-The arXiv link will be added here when available.
+[**IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction**](https://arxiv.org/abs/2611.41178)
+
+Guanfeng Tang, Renkai Luo, Cheng Dai, Siming Li, and Hao Zhao. arXiv:2611.41178, 2026. [Read the PDF](https://arxiv.org/pdf/2611.41178).
 
 ## Keywords
 
@@ -73,5 +75,3 @@ The demo is split at its scene cuts into three full-width videos, retaining the 
 Clips are silent H.264 MP4s with playback controls and looping. Only the selected clip plays; video files load on demand. The original video and manuscript sources are unchanged.
 
 To preview locally, run `python3 -m http.server 8766 --bind 127.0.0.1` from this directory. To host on GitHub Pages, use the repository's `main` branch and `/` (root) as the publishing source. A `.nojekyll` file bypasses Jekyll processing.
-
-The paper link is marked as coming soon until the arXiv identifier is supplied. The citation contains no invented identifier or conference acceptance.
