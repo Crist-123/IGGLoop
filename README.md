@@ -2,7 +2,7 @@
 
 **Project Preview · arXiv 2026**
 
-[arXiv](https://arxiv.org/abs/2611.41178) · [PDF](https://arxiv.org/pdf/2611.41178) · [Project page](https://crist-123.github.io/IGGLoop/) · [Video demos](https://crist-123.github.io/IGGLoop/#demos)
+[arXiv](https://arxiv.org/abs/2611.41178) · [Project page](https://crist-123.github.io/IGGLoop/) · [Video demos](https://crist-123.github.io/IGGLoop/#demos)
 
 ## 📋 Overview
 
@@ -54,7 +54,7 @@ The Waymo-trained model generalizes to other driving datasets **without fine-tun
 
 [**IGGLoop: Instance-Grounded Gaussian Looped Transformer for Feed-Forward 4D Driving Scene Reconstruction**](https://arxiv.org/abs/2611.41178)
 
-Guanfeng Tang, Renkai Luo, Cheng Dai, Siming Li, and Hao Zhao. arXiv:2611.41178, 2026. [Read the PDF](https://arxiv.org/pdf/2611.41178).
+Guanfeng Tang, Renkai Luo, Cheng Dai, Siming Li, and Hao Zhao. arXiv:2611.41178, 2026.
 
 ## Keywords
 
